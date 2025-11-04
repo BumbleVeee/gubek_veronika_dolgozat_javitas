@@ -38,7 +38,10 @@ color: rgb(190, 222, 236);
     padding: 0;
     list-style-type: none;
     display: grid;
-    grid-template-columns: 100px 100px;
+    /* grid-template-columns: 100px 100px; */
+    grid-auto-flow: column; /* egymás mellé rakja az elemeket */
+    justify-content: center; /* középre igazítja őket */
+    gap: 20px; /* távolság a menüpontok között */
 }
 
 .menu li{
@@ -60,7 +63,7 @@ color: rgb(190, 222, 236);
 
 .tartalom{
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
 }
 
 .test{
@@ -89,7 +92,7 @@ color: rgb(190, 222, 236);
     text-decoration: none;
 }
 
-@media screen and (max-width: 800px){
+/* @media screen and (max-width: 800px){
     .tarolo{
         width: 100%;
         font-size: calc(10px + 4vw);
@@ -103,4 +106,10 @@ color: rgb(190, 222, 236);
         grid-template-columns: 1fr;
     }
 
+} */
+
+.tartalom {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px;
 }
